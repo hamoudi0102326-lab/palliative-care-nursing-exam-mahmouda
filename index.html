@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Palliative Care Question Bank · Mahmoud Ali · Nouman · Mariam</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-main: #060a14;
+    --bg-card: rgba(15, 23, 42, 0.78);
+    --border-soft: rgba(148, 163, 184, 0.16);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --ar-cyan: #22d3ee;
+  }
+  body.light-mode {
+    --bg-main: #f4f7fb;
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --border-soft: rgba(100, 116, 139, 0.22);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --ar-cyan: #0284c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background .25s ease, color .25s ease;
+  }
+  .ar-font { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+  .ambient-glow {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(244, 63, 94, 0.14), transparent 36%),
+      radial-gradient(circle at 86% 20%, rgba(139, 92, 246, 0.16), transparent 38%),
+      radial-gradient(circle at 50% 88%, rgba(6, 182, 212, 0.12), transparent 42%);
+  }
+  body.light-mode .ambient-glow {
+    background:
+      radial-gradient(circle at 12% 18%, rgba(244, 63, 94, 0.08), transparent 38%),
+      radial-gradient(circle at 86% 20%, rgba(139, 92, 246, 0.09), transparent 40%),
+      radial-gradient(circle at 50% 88%, rgba(6, 182, 212, 0.08), transparent 45%);
+  }
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .hero-grad {
+    background: linear-gradient(90deg, #fb7185, #c084fc, #22d3ee, #34d399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sticky-top {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(6, 10, 20, 0.80);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  body.light-mode .sticky-top { background: rgba(244, 247, 251, 0.86); }
+
+  /* Exact Animated Colorful Moving-Names Creator Box */
+  .creator-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 8px 18px;
+    max-width: min(94vw, 520px);
+    background: linear-gradient(120deg, #f43f5e, #8b5cf6, #06b6d4, #10b981, #f59e0b, #f43f5e);
+    background-size: 320% 320%;
+    animation: rainbowShift 6s ease infinite;
+    box-shadow: 0 8px 28px rgba(139, 92, 246, 0.35);
+    border: 1.5px solid rgba(255,255,255,0.45);
+  }
+  @keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .creator-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.32);
+    animation: gentleFloat 4.8s ease-in-out infinite;
+  }
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+  }
+  .mariam-wrap { position: relative; display: inline-block; padding-right: 2px; }
+  .mariam-sup {
+    font-size: 0.56em;
+    font-weight: 800;
+    vertical-align: super;
+    margin-left: 1px;
+    color: #fef08a;
+    letter-spacing: 0.01em;
+  }
+
+  .part-card {
+    position: relative; overflow: hidden;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .part-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(34, 211, 238, 0.55);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  }
+  .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+
+  .filter-pill {
+    padding: 6px 13px; border-radius: 9999px; font-size: 0.8rem; font-weight: 700;
+    border: 1px solid transparent; cursor: pointer; transition: all .18s ease;
+  }
+  .filter-pill.active {
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: #fff; box-shadow: 0 4px 14px rgba(6,182,212,0.35);
+  }
+
+  .progress-track { background: rgba(148,163,184,0.2); overflow: hidden; }
+  .progress-fill {
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);
+    transition: width .35s ease;
+  }
+
+  /* Small Floating Circular Live Students / Visits Badge */
+  #liveFloatWrap { position: fixed; bottom: 18px; right: 18px; z-index: 48; }
+  #liveCircleBtn {
+    width: 62px; height: 62px; border-radius: 9999px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(30,41,59,0.95));
+    border: 2px solid rgba(52, 211, 153, 0.55);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45), 0 0 18px rgba(52,211,153,0.2);
+    color: #f1f5f9; cursor: pointer; transition: transform .2s ease;
+  }
+  body.light-mode #liveCircleBtn {
+    background: linear-gradient(145deg, #ffffff, #f1f5f9);
+    color: #0f172a;
+    box-shadow: 0 10px 25px rgba(15,23,42,0.16);
+  }
+  #liveCircleBtn:hover { transform: scale(1.07); }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 9999px; background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16,185,129,0.7);
+    animation: pulseLive 1.9s infinite;
+  }
+  @keyframes pulseLive {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+  .fade-slide { animation: fadeSlide .28s ease; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .opt-btn {
+    transition: all .16s ease;
+    border: 1.5px solid var(--border-soft);
+    background: rgba(30, 41, 59, 0.45);
+  }
+  body.light-mode .opt-btn { background: rgba(241, 245, 249, 0.9); }
+  .opt-btn:hover:not(:disabled) { border-color: rgba(34, 211, 238, 0.6); transform: translateX(2px); }
+  .opt-correct { background: rgba(16, 185, 129, 0.20) !important; border-color: #10b981 !important; color: #d1fae5 !important; }
+  body.light-mode .opt-correct { color: #065f46 !important; }
+  .opt-wrong { background: rgba(244, 63, 94, 0.20) !important; border-color: #f43f5e !important; color: #ffe4e6 !important; }
+  body.light-mode .opt-wrong { color: #9f1239 !important; }
+  .opt-selected { background: rgba(59, 130, 246, 0.22) !important; border-color: #3b82f6 !important; }
+</style>
+<!-- Vercel Web Analytics (activates automatically when enabled in Vercel project settings) -->
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="ambient-glow"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Sticky Top Bar -->
+<header class="sticky-top px-3 sm:px-5 py-2.5">
+  <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+    <button id="homeLogoBtn" class="flex items-center gap-2 cursor-pointer text-left min-w-0">
+      <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-black text-sm shrink-0" style="background:linear-gradient(135deg,#f43f5e,#8b5cf6,#06b6d4)">QB</span>
+      <div class="min-w-0 hidden sm:block">
+        <div class="text-xs font-extrabold truncate">Palliative Care Question Bank</div>
+        <div class="text-[10px] opacity-65 truncate">4 Parts · 36 MCQ · 20 True/False</div>
+      </div>
+    </button>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="btnTranslate" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition cursor-pointer border-cyan-400/50 bg-cyan-500/15 text-cyan-300">
+        <span>🌐</span><span class="ar-font">ترجمة</span>
+      </button>
+      <button id="btnSearch" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1 border transition cursor-pointer border-slate-500/35 hover:border-violet-400/60">
+        <span>🔍</span><span class="ar-font hidden sm:inline">بحث</span>
+      </button>
+      <button id="btnTheme" aria-label="Toggle theme" class="w-9 h-9 rounded-full flex items-center justify-center border border-slate-500/35 hover:border-amber-400/60 transition cursor-pointer text-base">☀️</button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="max-w-5xl mx-auto px-3 sm:px-5 pt-5 pb-24"></main>
+
+<!-- Search Modal -->
+<div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 p-4 bg-black/70 backdrop-blur-sm">
+  <div class="glass-card rounded-2xl max-w-xl w-full p-4 sm:p-5 border border-cyan-400/35 shadow-2xl fade-slide">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="ar-font font-extrabold text-sm text-cyan-300">🔍 بحث فوري في كل الأسئلة الـ 56</div>
+      <button id="closeSearchBtn" class="w-8 h-8 rounded-full bg-slate-700/40 hover:bg-slate-600/60 cursor-pointer">✕</button>
+    </div>
+    <input id="searchInput" type="text" placeholder="اكتب كلمة مثل Autonomy, ESAS, PQRST, Morphine..." class="w-full rounded-xl px-4 py-2.5 text-sm bg-slate-900/65 border border-slate-600/40 text-white outline-none focus:border-cyan-400 mb-3" />
+    <div id="searchResults" class="max-h-80 overflow-y-auto space-y-2 text-xs"></div>
+  </div>
+</div>
+
+<!-- Small Floating Circular Live / Visits Counter (Same Firebase Project & Numbers!) -->
+<div id="liveFloatWrap">
+  <div id="livePopover" class="hidden glass-card rounded-2xl p-3.5 mb-2 w-64 border border-emerald-400/35 shadow-2xl ar-font text-right" dir="rtl">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs font-extrabold text-emerald-400">إحصائيات المنصة</span>
+      <button id="closeLivePop" class="text-xs opacity-60 hover:opacity-100 cursor-pointer">✕</button>
+    </div>
+    <div class="space-y-1.5 text-xs">
+      <div class="flex justify-between"><span id="popOnlineLabel">متصل الآن:</span><strong id="popOnline" class="text-emerald-400">1</strong></div>
+      <div class="flex justify-between"><span>إجمالي الزيارات:</span><strong id="popVisits" class="text-cyan-400">1</strong></div>
+      <div class="flex justify-between hidden" id="popUniqueRow"><span>طلاب مميزون (أجهزة):</span><strong id="popUnique" class="text-pink-400">1</strong></div>
+      <div class="flex justify-between"><span>أفضل نتيجة لك:</span><strong id="popBest" class="text-amber-400">0%</strong></div>
+      <div class="flex justify-between"><span>أسئلة محلولة:</span><strong id="popSolved" class="text-violet-400">0 / 56</strong></div>
+    </div>
+    <div id="popCounterNote" class="text-[9.5px] opacity-60 mt-2 pt-2 border-t border-white/10 leading-relaxed">
+      جاري الاتصال بـ Firebase لمزامنة عدد الطلاب المتصلين وإجمالي الزيارات...
+    </div>
+  </div>
+  <button id="liveCircleBtn" title="الطلاب المتصلون والزيارات" aria-label="Live online students and visits">
+    <div class="flex items-center gap-1"><span class="live-dot"></span><span id="liveCountNum" class="text-xs font-black">1</span></div>
+    <span id="visitCountMini" class="text-[8.5px] opacity-75 font-bold">1 زيارة</span>
+  </button>
+</div>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-white border border-cyan-400/45 shadow-xl ar-font"></div>
+
+<script>
+const PARTS = [{"id": "part1", "num": 1, "title": "Palliative Care Ethics", "titleAr": "أخلاقيات الرعاية التلطيفية", "accent": "from-rose-500 via-pink-500 to-amber-400", "badge": "PART 1", "questions": [{"type": "mcq", "q": "Palliative care primarily focuses on:", "qAr": "تركز الرعاية التلطيفية بشكل أساسي على:", "opts": ["Curing the disease", "Relief from symptoms, pain, and psychosocial/spiritual distress", "Surgical treatment only", "Pediatric patients only"], "optsAr": ["شفاء المرض", "تخفيف الأعراض والألم والضائقة النفسية الاجتماعية والروحية", "العلاج الجراحي فقط", "الأطفال فقط"], "ans": 1, "exp": "Palliative care aims to relieve pain, symptoms, and psychosocial/spiritual distress to improve quality of life.", "expAr": "تهدف الرعاية التلطيفية لتخفيف الألم والأعراض والمعاناة النفسية والاجتماعية والروحية لتحسين جودة الحياة."}, {"type": "mcq", "q": "\"Autonomy\" in palliative care means:", "qAr": "مصطلح «الاستقلالية (Autonomy)» في الرعاية التلطيفية يعني:", "opts": ["Acting in the best interest of the patient", "The patient's right to make informed decisions about their care", "Providing equal care to all patients", "\"Do no harm\""], "optsAr": ["التصرف بما يحقق مصلحة المريض", "حق المريض في اتخاذ قرارات مستنيرة بشأن رعايته", "تقديم رعاية متساوية لجميع المرضى", "«عدم إلحاق الضرر»"], "ans": 1, "exp": "Autonomy respects the patient's right to make informed decisions about their own medical care.", "expAr": "الاستقلالية تعني احترام حق المريض في اتخاذ قراراته العلاجية عن علم ووعي."}, {"type": "mcq", "q": "Providing comfort care when curative treatment is no longer effective is an example of:", "qAr": "تقديم رعاية الراحة عندما لا يعود العلاج الشافي فعالًا يُعد مثالًا على:", "opts": ["Autonomy", "Beneficence", "Non-maleficence", "Justice"], "optsAr": ["الاستقلالية", "الإحسان (فعل الخير)", "عدم الإضرار", "العدالة"], "ans": 1, "exp": "Beneficence means acting in the patient's best interest by providing comfort and relief.", "expAr": "الإحسان (Beneficence) يعني العمل لما فيه مصلحة المريض وتوفير الراحة له."}, {"type": "mcq", "q": "\"Non-maleficence\" is best described as:", "qAr": "أفضل وصف لمبدأ «عدم الإضرار (Non-maleficence)» هو:", "opts": ["Acting in best interest", "Fair treatment", "Do no harm", "Respect dignity"], "optsAr": ["التصرف لمصلحة المريض", "المعاملة العادلة", "لا تُلحق ضررًا", "احترام الكرامة"], "ans": 2, "exp": "Non-maleficence is the core ethical principle of 'do no harm'.", "expAr": "عدم الإضرار هو المبدأ الأخلاقي الأساسي: لا تُلحق ضررًا بالمريض."}, {"type": "mcq", "q": "Equal access to palliative care regardless of age or income reflects the principle of:", "qAr": "إتاحة الرعاية التلطيفية بالتساوي بغض النظر عن العمر أو الدخل تعكس مبدأ:", "opts": ["Beneficence", "Autonomy", "Justice", "Confidentiality"], "optsAr": ["الإحسان", "الاستقلالية", "العدالة", "السرية"], "ans": 2, "exp": "Justice requires fair and equitable access to palliative care without discrimination.", "expAr": "العدالة (Justice) تقتضي التوزيع العادل والمتساوي للرعاية دون تمييز."}, {"type": "mcq", "q": "A legal document expressing patient preferences if unable to communicate is called:", "qAr": "تُسمى الوثيقة القانونية التي توضّح تفضيلات المريض إذا عجز عن التواصل:", "opts": ["Informed consent", "Advance directive / living will", "DNR order only", "Care plan"], "optsAr": ["الموافقة المستنيرة", "التوجيه المسبق / وصية الحياة", "أمر عدم الإنعاش فقط", "خطة الرعاية"], "ans": 1, "exp": "An advance directive (living will) records a patient's healthcare preferences for when they cannot speak for themselves.", "expAr": "التوجيهات المسبقة / وصية الحياة تحفظ رغبات المريض العلاجية عند عدم قدرته على التواصل."}, {"type": "mcq", "q": "An ethical dilemma in palliative care includes:", "qAr": "من أمثلة المعضلات الأخلاقية في الرعاية التلطيفية:", "opts": ["Choosing hospital menu", "Balancing high-dose opioids for pain vs risk of respiratory depression", "Deciding visiting hours", "Choosing room color"], "optsAr": ["اختيار قائمة طعام المستشفى", "الموازنة بين جرعات الأفيونات العالية لتسكين الألم ومخاطر تثبيط التنفس", "تحديد مواعيد الزيارة", "اختيار لون الغرفة"], "ans": 1, "exp": "Balancing effective high-dose opioid pain relief against the risk of respiratory depression is a classic palliative ethical dilemma.", "expAr": "الموازنة بين تسكين الألم الشديد بجرعات أفيونات عالية واحتمال تثبيط التنفس معضلة أخلاقية شائعة."}, {"type": "mcq", "q": "Cultural and religious considerations in palliative care require nurses to:", "qAr": "تتطلب الاعتبارات الثقافية والدينية في الرعاية التلطيفية من الممرضين:", "opts": ["Ignore patient beliefs", "Respect values while keeping care lawful and patient-centered", "Only follow hospital policy", "Ask family to decide everything"], "optsAr": ["تجاهل معتقدات المريض", "احترام القيم مع إبقاء الرعاية قانونية ومتمحورة حول المريض", "اتباع سياسة المستشفى فقط", "الطلب من الأسرة أن تقرر كل شيء"], "ans": 1, "exp": "Nurses should respect the patient's cultural and religious values while keeping care lawful and patient-centered.", "expAr": "يجب احترام القيم الثقافية والدينية للمريض مع بقاء الرعاية قانونية ومتمحورة حول المريض."}, {"type": "mcq", "q": "One of the nurse's roles in palliative care is:", "qAr": "من أدوار الممرض في الرعاية التلطيفية:", "opts": ["Diagnose the disease", "Ethical consultation with ethics committee when needed", "Prescribe medications", "Perform surgery"], "optsAr": ["تشخيص المرض", "الاستشارة الأخلاقية مع لجنة الأخلاقيات عند الحاجة", "وصف الأدوية", "إجراء الجراحة"], "ans": 1, "exp": "Participating in ethical consultation with the ethics committee when needed is a key nursing role.", "expAr": "المشاركة في الاستشارة الأخلاقية مع لجنة الأخلاقيات عند الحاجة دور تمريضي أساسي."}, {"type": "tf", "q": "Palliative care is only for patients in the last days of life.", "qAr": "الرعاية التلطيفية مخصصة فقط للمرضى في الأيام الأخيرة من حياتهم.", "ans": false, "exp": "False — palliative care can be provided alongside curative treatment at any stage of serious illness.", "expAr": "خطأ — يمكن تقديم الرعاية التلطيفية في أي مرحلة من المرض الخطير وليس في الأيام الأخيرة فقط."}, {"type": "tf", "q": "Beneficence means \"do no harm\".", "qAr": "يعني مبدأ الإحسان (Beneficence) «عدم إلحاق الضرر».", "ans": false, "exp": "False — 'do no harm' is Non-maleficence; Beneficence means acting in the patient's best interest.", "expAr": "خطأ — «لا تُلحق ضررًا» هو عدم الإضرار (Non-maleficence)، أما الإحسان فيعني فعل الخير لمصلحة المريض."}, {"type": "tf", "q": "Patients must be fully informed about prognosis and options; this respects autonomy.", "qAr": "يجب إطلاع المرضى بشكل كامل على توقعات المرض والخيارات المتاحة؛ وهذا يحترم الاستقلالية.", "ans": true, "exp": "True — informed decision-making directly upholds patient autonomy.", "expAr": "صح — توفير المعلومات الكاملة للمريض يمكّنه من اتخاذ قرار مستنير ويحترم استقلاليته."}, {"type": "tf", "q": "Advance directives may include DNR orders and healthcare proxy.", "qAr": "قد تشمل التوجيهات المسبقة أوامر عدم الإنعاش (DNR) وتعيين وكيل رعاية صحية.", "ans": true, "exp": "True — advance directives commonly cover DNR orders and designating a healthcare proxy.", "expAr": "صح — التوجيهات المسبقة تشمل عادةً أوامر عدم الإنعاش والوكيل الصحي."}, {"type": "tf", "q": "Palliative care intentionally hastens death.", "qAr": "تتعمد الرعاية التلطيفية تسريع الوفاة.", "ans": false, "exp": "False — palliative care neither hastens nor postpones death; it focuses on comfort and quality of life.", "expAr": "خطأ — الرعاية التلطيفية لا تُسرّع الوفاة ولا تؤخرها بل تركز على الراحة وجودة الحياة."}]}, {"id": "part2", "num": 2, "title": "Collaborative Health Team", "titleAr": "الفريق الصحي التعاوني", "accent": "from-cyan-500 via-blue-500 to-indigo-500", "badge": "PART 2", "questions": [{"type": "mcq", "q": "A collaborative health team is:", "qAr": "الفريق الصحي التعاوني هو:", "opts": ["One doctor treating the patient alone", "A group of diverse healthcare professionals working together for patient-centered care", "Nurses working without doctors", "A team that only focuses on medication"], "optsAr": ["طبيب واحد يعالج المريض بمفرده", "مجموعة من المهنيين الصحيين المتنوعين يعملون معًا لتقديم رعاية متمحورة حول المريض", "ممرضون يعملون بدون أطباء", "فريق يركز على الدواء فقط"], "ans": 1, "exp": "A collaborative health team unites diverse professionals to deliver coordinated, patient-centered care.", "expAr": "يجمع الفريق الصحي التعاوني تخصصات متعددة لتقديم رعاية منسّقة ومتمحورة حول المريض."}, {"type": "mcq", "q": "Which is NOT an importance of a collaborative health team?", "qAr": "أي مما يلي ليس من أهمية الفريق الصحي التعاوني؟", "opts": ["Better patient outcomes", "Increased medical errors", "Holistic care", "Shared responsibility"], "optsAr": ["تحسين نتائج المرضى", "زيادة الأخطاء الطبية", "الرعاية الشاملة", "تقاسم المسؤولية"], "ans": 1, "exp": "Collaborative teams reduce—not increase—medical errors.", "expAr": "الفريق الصحي التعاوني يقلل الأخطاء الطبية ولا يزيدها."}, {"type": "mcq", "q": "The five essential elements of the Collaborative Care Model include all EXCEPT:", "qAr": "العناصر الخمسة الأساسية لنموذج الرعاية التعاونية تشمل كل ما يلي ما عدا:", "opts": ["Patient-centered team care", "Population-based care", "Profit-based care", "Evidence-based care"], "optsAr": ["رعاية الفريق المتمحورة حول المريض", "الرعاية المبنية على المجتمع/الفئة", "الرعاية القائمة على الربح", "الرعاية المبنية على الأدلة"], "ans": 2, "exp": "Profit-based care is NOT an element of the Collaborative Care Model.", "expAr": "الرعاية القائمة على الربح ليست ضمن عناصر نموذج الرعاية التعاونية."}, {"type": "mcq", "q": "Who ensures safe use of medications in the health team?", "qAr": "من يضمن الاستخدام الآمن للأدوية داخل الفريق الصحي؟", "opts": ["Physiotherapist", "Pharmacist", "Social worker", "Dietitian"], "optsAr": ["أخصائي العلاج الطبيعي", "الصيدلي", "الأخصائي الاجتماعي", "أخصائي التغذية"], "ans": 1, "exp": "The pharmacist is responsible for ensuring safe, appropriate medication use.", "expAr": "الصيدلي مسؤول عن ضمان الاستخدام الآمن والسليم للأدوية."}, {"type": "mcq", "q": "Social workers in the health team mainly provide:", "qAr": "يقدّم الأخصائيون الاجتماعيون في الفريق الصحي بشكل أساسي:", "opts": ["Physical rehabilitation", "Emotional or social support", "Diagnosis of disease", "Nutrition planning"], "optsAr": ["إعادة التأهيل الجسدي", "الدعم العاطفي أو الاجتماعي", "تشخيص المرض", "تخطيط التغذية"], "ans": 1, "exp": "Social workers primarily provide emotional, psychosocial, and practical social support.", "expAr": "الأخصائي الاجتماعي يركز على الدعم النفسي والعاطفي والاجتماعي للمريض وأسرته."}, {"type": "mcq", "q": "A key element of nursing teamwork communication is:", "qAr": "من العناصر الأساسية لتواصل العمل الجماعي التمريضي:", "opts": ["Working alone", "Conflict and ignoring problems", "Mutual respect and trust", "Competing with each other"], "optsAr": ["العمل منفردًا", "النزاع وتجاهل المشكلات", "الاحترام المتبادل والثقة", "التنافس ضد بعضهم البعض"], "ans": 2, "exp": "Mutual respect and trust form the foundation of effective nursing teamwork communication.", "expAr": "الاحترام المتبادل والثقة أساس التواصل الفعّال داخل فريق التمريض."}, {"type": "mcq", "q": "Which is a benefit of teamwork in nursing?", "qAr": "أي مما يلي يُعد من فوائد العمل الجماعي في التمريض؟", "opts": ["Poor patient safety", "Increased nurse satisfaction", "Inefficient workflow", "Negative work environment"], "optsAr": ["ضعف سلامة المريض", "زيادة رضا الممرضين", "سير عمل غير فعّال", "بيئة عمل سلبية"], "ans": 1, "exp": "Effective teamwork improves morale and increases nurse job satisfaction.", "expAr": "العمل الجماعي الفعّال يرفع الروح المعنوية ويزيد رضا الممرضين عن العمل."}, {"type": "mcq", "q": "To promote teamwork we should:", "qAr": "لتعزيز العمل الجماعي يجب علينا:", "opts": ["Keep roles unclear", "Avoid team huddles", "Conduct regular daily huddles", "Ignore professional development"], "optsAr": ["ترك الأدوار غير واضحة", "تجنب اجتماعات الفريق", "عقد اجتماعات يومية قصيرة منتظمة (Huddles)", "تجاهل التطوير المهني"], "ans": 2, "exp": "Regular daily huddles keep the team aligned, clarify priorities, and strengthen collaboration.", "expAr": "الاجتماعات اليومية القصيرة المنتظمة تنسّق الجهود وتقوّي التعاون."}, {"type": "mcq", "q": "A barrier to effective collaboration is:", "qAr": "من عوائق التعاون الفعّال:", "opts": ["Clear communication", "Lack of respect or trust", "Shared goals", "Leader involvement"], "optsAr": ["التواصل الواضح", "نقص الاحترام أو الثقة", "الأهداف المشتركة", "مشاركة القائد"], "ans": 1, "exp": "Lack of respect or trust undermines communication and prevents effective collaboration.", "expAr": "غياب الاحترام أو الثقة يضعف التواصل ويعيق التعاون الفعّال."}, {"type": "tf", "q": "Collaborative team means only doctors make decisions.", "qAr": "يعني الفريق التعاوني أن الأطباء فقط هم من يتخذون القرارات.", "ans": false, "exp": "False — decision-making is shared across the interdisciplinary team and with the patient.", "expAr": "خطأ — القرارات تشاركية بين أعضاء الفريق المتخصص والمريض."}, {"type": "tf", "q": "Holistic care considers physical, emotional, and social aspects.", "qAr": "تراعي الرعاية الشاملة الجوانب الجسدية والعاطفية والاجتماعية.", "ans": true, "exp": "True — holistic care addresses the whole person across multiple dimensions.", "expAr": "صح — الرعاية الشاملة تهتم بالمريض جسديًا وعاطفيًا واجتماعيًا."}, {"type": "tf", "q": "Dietitians plan nutrition for recovery and health.", "qAr": "يخطط أخصائيو التغذية النظام الغذائي للتعافي والصحة.", "ans": true, "exp": "True — dietitians assess and plan nutritional support tailored to the patient.", "expAr": "صح — أخصائيو التغذية يضعون خطط التغذية المناسبة لدعم الصحة والتعافي."}, {"type": "tf", "q": "Measurement-Based Treatment to Target is one of the elements of collaborative care.", "qAr": "العلاج المبني على القياس نحو الهدف (Measurement-Based Treatment to Target) أحد عناصر الرعاية التعاونية.", "ans": true, "exp": "True — it is one of the 5 core elements of the Collaborative Care Model.", "expAr": "صح — هو أحد العناصر الخمسة الأساسية لنموذج الرعاية التعاونية."}, {"type": "tf", "q": "Poor communication is a barrier to collaboration.", "qAr": "ضعف التواصل يُعد عائقًا أمام التعاون.", "ans": true, "exp": "True — poor communication leads to misunderstandings and errors.", "expAr": "صح — ضعف التواصل يؤدي لسوء الفهم ويعيق التعاون."}, {"type": "tf", "q": "ESAS is used to assess pain only.", "qAr": "يُستخدم مقياس ESAS لتقييم الألم فقط.", "ans": false, "exp": "False — ESAS assesses multiple palliative symptoms (pain, fatigue, nausea, dyspnea, anxiety, etc.).", "expAr": "خطأ — مقياس ESAS يقيّم عدة أعراض تلطيفية وليس الألم فقط."}, {"type": "tf", "q": "Nurses do not assess psychological aspects in palliative care.", "qAr": "لا يقيّم الممرضون الجوانب النفسية في الرعاية التلطيفية.", "ans": false, "exp": "False — psychological assessment (anxiety, depression, distress) is a vital nursing responsibility.", "expAr": "خطأ — التقييم النفسي جزء أساسي من دور الممرض في الرعاية التلطيفية."}, {"type": "tf", "q": "Clear roles promote teamwork.", "qAr": "وضوح الأدوار يعزز العمل الجماعي.", "ans": true, "exp": "True — clearly defined roles reduce overlap and conflict and improve collaboration.", "expAr": "صح — وضوح الأدوار يمنع التداخل والخلاف ويقوي التعاون."}]}, {"id": "part3", "num": 3, "title": "Palliative Nursing Assessment", "titleAr": "التقييم التمريضي التلطيفي", "accent": "from-emerald-500 via-teal-500 to-cyan-500", "badge": "PART 3", "questions": [{"type": "mcq", "q": "The P in PQRST pain assessment stands for:", "qAr": "حرف P في مقياس تقييم الألم PQRST يرمز إلى:", "opts": ["Position", "Provokes", "Prevention", "Problem"], "optsAr": ["الوضعية (Position)", "المُحفّز/المُثير للألم (Provokes)", "الوقاية (Prevention)", "المشكلة (Problem)"], "ans": 1, "exp": "In PQRST, P stands for Provokes / Palliation (what triggers or relieves the pain).", "expAr": "في PQRST، حرف P يرمز لما يُثير الألم أو يخففه (Provokes / Palliation)."}, {"type": "mcq", "q": "Which tool can be used to assess symptoms in palliative care?", "qAr": "أي أداة يمكن استخدامها لتقييم الأعراض في الرعاية التلطيفية؟", "opts": ["BMI", "ESAS or POS", "GCS", "APGAR"], "optsAr": ["مؤشر كتلة الجسم (BMI)", "ESAS أو POS", "مقياس غلاسكو للغيبوبة (GCS)", "مقياس أبغار (APGAR)"], "ans": 1, "exp": "ESAS (Edmonton Symptom Assessment System) and POS (Palliative Care Outcome Scale) assess palliative symptoms.", "expAr": "تُستخدم أداتا ESAS وPOS لتقييم شدة الأعراض في الرعاية التلطيفية."}, {"type": "mcq", "q": "When assessing pain, the nurse should evaluate:", "qAr": "عند تقييم الألم، يجب على الممرض تقييم:", "opts": ["Only intensity", "Location, intensity, type, aggravating/relieving factors", "Only location", "Patient age only"], "optsAr": ["الشدة فقط", "المكان، والشدة، والنوع، والعوامل التي تزيد الألم أو تخففه", "المكان فقط", "عمر المريض فقط"], "ans": 1, "exp": "Comprehensive pain assessment includes location, intensity, quality/type, and aggravating or relieving factors.", "expAr": "التقييم الشامل للألم يشمل المكان والشدة والنوع والعوامل المؤثرة عليه."}, {"type": "mcq", "q": "Common symptoms to assess in palliative patients include all EXCEPT:", "qAr": "الأعراض الشائعة الواجب تقييمها لدى مرضى الرعاية التلطيفية تشمل كل ما يلي ما عدا:", "opts": ["Dyspnea", "Nausea/vomiting", "Hypertension only", "Constipation or diarrhea"], "optsAr": ["ضيق التنفس", "الغثيان والقيء", "ارتفاع ضغط الدم فقط", "الإمساك أو الإسهال"], "ans": 2, "exp": "Hypertension only is not a core palliative symptom bundle compared with dyspnea, GI symptoms, and pain.", "expAr": "ارتفاع ضغط الدم وحده ليس من الأعراض التلطيفية الأساسية مقارنة بضيق التنفس وأعراض الجهاز الهضمي."}, {"type": "mcq", "q": "In psychological assessment the nurse should assess for:", "qAr": "في التقييم النفسي يجب على الممرض تقييم:", "opts": ["Blood pressure", "Anxiety, depression, fear of death", "Weight only", "Lab results only"], "optsAr": ["ضغط الدم", "القلق والاكتئاب والخوف من الموت", "الوزن فقط", "نتائج التحاليل فقط"], "ans": 1, "exp": "Psychological assessment screens for anxiety, depression, distress, and fear of death.", "expAr": "التقييم النفسي يشمل القلق والاكتئاب والخوف من الموت."}, {"type": "mcq", "q": "Social assessment in palliative care includes assessing:", "qAr": "يشمل التقييم الاجتماعي في الرعاية التلطيفية تقييم:", "opts": ["Patient's support system and financial concerns", "Liver function", "ECG", "Medication dose"], "optsAr": ["نظام دعم المريض والمخاوف المالية", "وظائف الكبد", "تخطيط القلب", "جرعة الدواء"], "ans": 0, "exp": "Social assessment evaluates the patient's family/community support system and financial concerns.", "expAr": "التقييم الاجتماعي يركز على شبكة دعم المريض ومخاوفه المالية والاجتماعية."}]}, {"id": "part4", "num": 4, "title": "Symptom Management", "titleAr": "إدارة الأعراض", "accent": "from-violet-500 via-purple-500 to-fuchsia-500", "badge": "PART 4", "questions": [{"type": "mcq", "q": "The most common physical symptoms in advanced life-limiting conditions include all EXCEPT:", "qAr": "أكثر الأعراض الجسدية شيوعًا في الحالات المتقدمة المحدِّدة للحياة تشمل كل ما يلي ما عدا:", "opts": ["Pain and fatigue", "Anxiety and dyspnea", "Fever only", "Nausea and constipation"], "optsAr": ["الألم والإرهاق", "القلق وضيق التنفس", "الحمى فقط", "الغثيان والإمساك"], "ans": 2, "exp": "Pain, fatigue, dyspnea, nausea, and constipation are classic symptoms; 'fever only' is the exception.", "expAr": "الألم والإرهاق وضيق التنفس والغثيان والإمساك من الأعراض الشائعة، بخلاف «الحمى فقط»."}, {"type": "mcq", "q": "The \"total pain\" concept includes:", "qAr": "يشمل مفهوم «الألم الكلي (Total Pain)»:", "opts": ["Physical pain only", "Physical, emotional, psychosocial, spiritual, and social factors", "Nociceptive pain only", "Acute pain only"], "optsAr": ["الألم الجسدي فقط", "العوامل الجسدية والعاطفية والنفسية الاجتماعية والروحية والاجتماعية", "الألم النسيجي فقط", "الألم الحاد فقط"], "ans": 1, "exp": "Total pain recognizes that suffering combines physical, emotional, psychosocial, spiritual, and social factors.", "expAr": "الألم الكلي يشمل الأبعاد الجسدية والعاطفية والنفسية والاجتماعية والروحية معًا."}, {"type": "mcq", "q": "Inadequately controlled acute pain can lead to:", "qAr": "قد يؤدي عدم السيطرة الكافية على الألم الحاد إلى:", "opts": ["Better sleep", "Arrhythmias, DVT, pneumonia, and chronic pain", "Increased appetite", "Faster healing"], "optsAr": ["نوم أفضل", "اضطراب نظم القلب، وتجلط الأوردة العميقة (DVT)، والالتهاب الرئوي، والألم المزمن", "زيادة الشهية", "شفاء أسرع"], "ans": 1, "exp": "Uncontrolled acute pain can cause arrhythmias, DVT, pneumonia, and progression to chronic pain.", "expAr": "إهمال الألم الحاد يسبب مضاعفات خطيرة مثل اضطراب النظم وDVT والالتهاب الرئوي والألم المزمن."}, {"type": "mcq", "q": "In PQRST, \"Q\" stands for:", "qAr": "في مقياس PQRST، يرمز حرف \"Q\" إلى:", "opts": ["Quantity", "Quality", "Quick", "Question"], "optsAr": ["الكمية (Quantity)", "النوعية/طبيعة الألم (Quality)", "سريع (Quick)", "سؤال (Question)"], "ans": 1, "exp": "Q stands for Quality (how the pain feels, such as sharp, dull, burning, or stabbing).", "expAr": "حرف Q يرمز لنوعية الألم وطبيعته مثل حاد أو حارق أو طاعن."}, {"type": "mcq", "q": "\"My pain is sharp and stabbing\" describes which component of PQRST?", "qAr": "عبارة «ألمي حاد وطاعن» تصف أي عنصر من عناصر PQRST؟", "opts": ["P: Provokes", "Q: Quality", "R: Radiates", "S: Severity"], "optsAr": ["P: المُثير", "Q: النوعية", "R: الانتشار", "S: الشدة"], "ans": 1, "exp": "Descriptive terms like 'sharp and stabbing' indicate Quality (Q).", "expAr": "الوصف مثل «حاد وطاعن» يعبّر عن النوعية (Q: Quality)."}, {"type": "mcq", "q": "Which pain scale is best for busy clinical settings?", "qAr": "أي مقياس ألم هو الأنسب للأقسام السريرية المزدحمة؟", "opts": ["Multidimensional", "Unidimensional like NRS or VAS", "FLACC only", "No scale needed"], "optsAr": ["متعدد الأبعاد", "أحادي البعد مثل NRS أو VAS", "FLACC فقط", "لا حاجة لمقياس"], "ans": 1, "exp": "Unidimensional scales such as NRS and VAS are quick and practical in busy clinical settings.", "expAr": "المقاييس أحادية البعد مثل NRS وVAS سريعة وعملية في العيادات والأقسام المزدحمة."}, {"type": "mcq", "q": "Neuropathic pain arises from:", "qAr": "ينشأ الألم العصبي (Neuropathic Pain) من:", "opts": ["Tissue damage", "Damage to peripheral or central nervous system", "Muscle spasm only", "Constipation"], "optsAr": ["تلف الأنسجة", "تلف الجهاز العصبي الطرفي أو المركزي", "تشنج عضلي فقط", "الإمساك"], "ans": 1, "exp": "Neuropathic pain results from damage or dysfunction in the peripheral or central nervous system.", "expAr": "ينتج الألم العصبي عن إصابة أو خلل في الجهاز العصبي الطرفي أو المركزي."}, {"type": "mcq", "q": "Dyspnea in palliative care can cause:", "qAr": "قد يسبب ضيق التنفس (Dyspnea) في الرعاية التلطيفية:", "opts": ["Increased independence", "Anxiety, panic attacks, and fear of suffocation", "Better appetite", "Improved sleep"], "optsAr": ["زيادة الاستقلالية", "القلق ونوبات الهلع والخوف من الاختناق", "تحسن الشهية", "تحسن النوم"], "ans": 1, "exp": "Breathlessness frequently triggers anxiety, panic attacks, and intense fear of suffocation.", "expAr": "ضيق التنفس يسبب غالبًا قلقًا ونوبات هلع وخوفًا شديدًا من الاختناق."}, {"type": "mcq", "q": "A common cause of nausea and vomiting in cancer patients is:", "qAr": "من الأسباب الشائعة للغثيان والقيء لدى مرضى السرطان:", "opts": ["Obstruction due to cancer", "Increased exercise", "Too much water intake", "High fiber diet"], "optsAr": ["الانسداد الناتج عن الورم", "زيادة التمارين", "شرب الكثير من الماء", "نظام غذائي غني بالألياف"], "ans": 0, "exp": "Mechanical GI obstruction due to cancer is a common cause of nausea and vomiting.", "expAr": "الانسداد الناتج عن السرطان سبب شائع للغثيان والقيء."}, {"type": "mcq", "q": "A drug-induced cause of constipation is:", "qAr": "من الأسباب الدوائية للإمساك:", "opts": ["Antibiotics", "Opioids like morphine", "Vitamins", "Laxatives"], "optsAr": ["المضادات الحيوية", "الأفيونات مثل المورفين", "الفيتامينات", "الملينات"], "ans": 1, "exp": "Opioids such as morphine slow bowel motility and predictably cause constipation.", "expAr": "الأفيونات مثل المورفين تبطئ حركة الأمعاء وتسبب الإمساك بشكل شبه حتمي."}, {"type": "mcq", "q": "Causes of fatigue in palliative patients include:", "qAr": "تشمل أسباب الإرهاق لدى مرضى الرعاية التلطيفية:", "opts": ["Anemia, pain, sleep disorders, disease progression", "Only exercise", "Only diet", "Happiness"], "optsAr": ["الأنيميا والألم واضطرابات النوم وتطور المرض", "التمارين فقط", "الغذاء فقط", "السعادة"], "ans": 0, "exp": "Fatigue is multifactorial, commonly driven by anemia, pain, sleep disorders, and disease progression.", "expAr": "الإرهاق متعدد الأسباب: الأنيميا والألم واضطرابات النوم وتقدم المرض."}, {"type": "mcq", "q": "A lifestyle modification for anxiety includes:", "qAr": "من تعديلات نمط الحياة لتخفيف القلق:", "opts": ["Avoiding all exercise", "Sleep hygiene and relaxation techniques", "High stimulant intake", "Late heavy dinner"], "optsAr": ["تجنب كل التمارين", "صحة النوم وتقنيات الاسترخاء", "تناول الكثير من المنبهات", "عشاء ثقيل متأخر"], "ans": 1, "exp": "Good sleep hygiene and relaxation techniques help reduce anxiety non-pharmacologically.", "expAr": "صحة النوم وتمارين الاسترخاء تساعد في تقليل القلق بدون أدوية."}, {"type": "tf", "q": "Nociceptive pain is due to damage to the nervous system.", "qAr": "ينتج الألم النسيجي (Nociceptive Pain) عن تلف في الجهاز العصبي.", "ans": false, "exp": "False — nociceptive pain comes from tissue injury/inflammation; nervous system damage causes neuropathic pain.", "expAr": "خطأ — الألم النسيجي ناتج عن تلف أو التهاب الأنسجة، أما تلف الأعصاب فيسبب الألم العصبي."}, {"type": "tf", "q": "Constipation is never caused by opioids.", "qAr": "لا تسبب الأفيونات الإمساك أبدًا.", "ans": false, "exp": "False — opioids are one of the most common drug causes of constipation.", "expAr": "خطأ — الأفيونات من أشهر الأسباب الدوائية للإمساك."}, {"type": "tf", "q": "Breathlessness at rest can cause anxiety and panic attacks.", "qAr": "قد يسبب ضيق التنفس أثناء الراحة القلق ونوبات الهلع.", "ans": true, "exp": "True — dyspnea at rest is very distressing and often triggers anxiety and panic.", "expAr": "صح — ضيق التنفس أثناء الراحة يسبب توترًا شديدًا وقلقًا ونوبات هلع."}, {"type": "tf", "q": "The FLACC scale is used for patients who cannot self-report pain.", "qAr": "يُستخدم مقياس FLACC للمرضى الذين لا يستطيعون الإبلاغ عن ألمهم بأنفسهم.", "ans": true, "exp": "True — FLACC assesses Face, Legs, Activity, Cry, and Consolability for non-verbal patients.", "expAr": "صح — FLACC مقياس سلوكي لتقييم الألم لدى غير القادرين على التعبير اللفظي."}, {"type": "tf", "q": "Lack of privacy can contribute to constipation.", "qAr": "قد يساهم نقص الخصوصية في حدوث الإمساك.", "ans": true, "exp": "True — lack of privacy or comfort when toileting can suppress defecation and worsen constipation.", "expAr": "صح — غياب الخصوصية أثناء قضاء الحاجة قد يساهم في حبس البراز وحدوث الإمساك."}, {"type": "tf", "q": "Fatigue is not important in palliative care.", "qAr": "الإرهاق ليس مهمًا في الرعاية التلطيفية.", "ans": false, "exp": "False — fatigue is one of the most prevalent and distressing symptoms impacting quality of life.", "expAr": "خطأ — الإرهاق من أكثر الأعراض شيوعًا وتأثيرًا على جودة حياة المريض."}, {"type": "tf", "q": "Powerlessness means the patient feels no control over illness and care.", "qAr": "يعني الشعور بالعجز (Powerlessness) أن المريض يشعر بعدم وجود سيطرة لديه على مرضه ورعايته.", "ans": true, "exp": "True — powerlessness is the perception of lacking control over one's illness or daily care decisions.", "expAr": "صح — الشعور بالعجز هو إحساس المريض بفقدان السيطرة على مرضه أو قرارات رعايته."}]}];
+const ALL_QUESTIONS = PARTS.flatMap(p => p.questions.map(q => ({ ...q, partTitle: p.title })));
+const TOTAL_Q = ALL_QUESTIONS.length;
+const TOTAL_MCQ = ALL_QUESTIONS.filter(q => q.type === 'mcq').length;
+const TOTAL_TF = ALL_QUESTIONS.filter(q => q.type === 'tf').length;
+const STORAGE_KEY = 'pc_question_bank_v1_mahmoud';
+
+let state = {
+  view: 'home',         // home | quiz | results | weaknesses
+  translate: true,
+  dark: true,
+  mode: 'practice',     // practice | exam
+  filter: 'all',        // all | mcq | tf
+  shuffle: false,
+  activeQuizTitle: '',
+  activeQuizId: '',
+  questions: [],
+  qIdx: 0,
+  answers: {},          // idx -> { val, correct }
+  bookmarks: {},        // qKey -> true
+  solvedSet: {},        // qKey -> true
+  weakMap: {},          // qKey -> { q, examTitle, examId, wrongCount }
+  bestScores: {},       // partId -> pct
+  visits: 1,
+  quizStart: 0
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      Object.assign(state, {
+        translate: saved.translate ?? true,
+        dark: saved.dark ?? true,
+        bookmarks: saved.bookmarks || {},
+        solvedSet: saved.solvedSet || {},
+        weakMap: saved.weakMap || {},
+        bestScores: saved.bestScores || {},
+        visits: (saved.visits || 0) + 1
+      });
+    } else {
+      state.visits = 1;
+    }
+    saveState();
+  } catch (e) {}
+  document.body.classList.toggle('light-mode', !state.dark);
+  document.getElementById('btnTheme').textContent = state.dark ? '☀️' : '🌙';
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      translate: state.translate, dark: state.dark,
+      bookmarks: state.bookmarks, solvedSet: state.solvedSet,
+      weakMap: state.weakMap, bestScores: state.bestScores,
+      visits: state.visits
+    }));
+  } catch (e) {}
+}
+
+function recordWeakAnswer(q, isCorrect) {
+  const key = q.q.slice(0, 80);
+  state.solvedSet[key] = true;
+  if (!isCorrect) {
+    const prev = state.weakMap[key];
+    state.weakMap[key] = {
+      q,
+      examTitle: state.activeQuizTitle,
+      examId: state.activeQuizId,
+      wrongCount: prev ? (prev.wrongCount || 1) + 1 : 1
+    };
+  } else if (state.weakMap[key]) {
+    delete state.weakMap[key];
+  }
+  saveState();
+}
+
+// =========================================================================
+// 🔥 EXACT SAME FIREBASE REALTIME DATABASE CONFIG & SHARED STATS
+// =========================================================================
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB3z7AsoHfKXz5349UjMYIN_g3QZig97Hk",
+  authDomain: "palliative-exam-hub.firebaseapp.com",
+  databaseURL: "https://palliative-exam-hub-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "palliative-exam-hub",
+  storageBucket: "palliative-exam-hub.firebasestorage.app",
+  messagingSenderId: "683378678279",
+  appId: "1:683378678279:web:9f98fdb67b4d13664da8a2"
+};
+
+let firebaseActive = false;
+let globalOnline = 0;
+let globalVisits = 0;
+let globalUnique = 0;
+
+const TAB_ID = 'qb_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+function updateLiveCounter() {
+  let online = 1;
+  if (!firebaseActive) {
+    try {
+      const now = Date.now();
+      const raw = JSON.parse(localStorage.getItem('pc_live_tabs_v1') || '{}');
+      raw[TAB_ID] = now;
+      for (const k of Object.keys(raw)) {
+        if (now - raw[k] > 18000) delete raw[k];
+      }
+      localStorage.setItem('pc_live_tabs_v1', JSON.stringify(raw));
+      online = Math.max(1, Object.keys(raw).length);
+    } catch (e) {}
+  } else {
+    online = Math.max(1, globalOnline);
+  }
+  const visitsToShow = firebaseActive ? Math.max(1, globalVisits) : state.visits;
+  const bestArr = Object.values(state.bestScores || {});
+  const best = bestArr.length ? Math.max(...bestArr) : 0;
+  const solved = Object.keys(state.solvedSet || {}).length;
+  document.getElementById('liveCountNum').textContent = online;
+  document.getElementById('visitCountMini').textContent = `${visitsToShow} زيارة`;
+  document.getElementById('popOnline').textContent = online;
+  document.getElementById('popVisits').textContent = visitsToShow;
+  document.getElementById('popBest').textContent = `${best}%`;
+  document.getElementById('popSolved').textContent = `${solved} / ${TOTAL_Q}`;
+  if (firebaseActive) {
+    const uRow = document.getElementById('popUniqueRow');
+    if (uRow) uRow.classList.remove('hidden');
+    const uVal = document.getElementById('popUnique');
+    if (uVal) uVal.textContent = Math.max(1, globalUnique);
+    const lbl = document.getElementById('popOnlineLabel');
+    if (lbl) lbl.textContent = 'متصل الآن (كل الطلاب):';
+    const note = document.getElementById('popCounterNote');
+    if (note) note.textContent = 'متصل لحظيًا بـ Firebase ✓ — نفس الأرقام وإجمالي الزيارات والطلاب المميزين عبر كل الأجهزة.';
+  }
+}
+
+async function initFirebaseCounter() {
+  if (!FIREBASE_CONFIG.databaseURL || !FIREBASE_CONFIG.apiKey) return;
+  try {
+    const [{ initializeApp }, dbMod] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js')
+    ]);
+    const { getDatabase, ref, set, onValue, onDisconnect, runTransaction } = dbMod;
+    const fbApp = initializeApp(FIREBASE_CONFIG);
+    const db = getDatabase(fbApp);
+
+    const connectedRef = ref(db, '.info/connected');
+    const myPresenceRef = ref(db, 'presence/' + TAB_ID);
+    onValue(connectedRef, (snap) => {
+      if (snap.val() === true) {
+        onDisconnect(myPresenceRef).remove();
+        set(myPresenceRef, true);
+      }
+    });
+    onValue(ref(db, 'presence'), (snap) => {
+      const val = snap.val();
+      globalOnline = val ? Object.keys(val).length : 1;
+      firebaseActive = true;
+      updateLiveCounter();
+    });
+
+    const visitsRef = ref(db, 'stats/totalVisits');
+    if (!sessionStorage.getItem('pc_fb_session_counted_v1')) {
+      sessionStorage.setItem('pc_fb_session_counted_v1', '1');
+      runTransaction(visitsRef, (curr) => (curr || 0) + 1).catch(() => {});
+    }
+    onValue(visitsRef, (snap) => {
+      globalVisits = Number(snap.val() || 0);
+      firebaseActive = true;
+      updateLiveCounter();
+    });
+
+    const uniqueRef = ref(db, 'stats/uniqueVisitors');
+    if (!localStorage.getItem('pc_fb_unique_counted_v1')) {
+      localStorage.setItem('pc_fb_unique_counted_v1', '1');
+      runTransaction(uniqueRef, (curr) => (curr || 0) + 1).catch(() => {});
+    }
+    onValue(uniqueRef, (snap) => {
+      globalUnique = Number(snap.val() || 0);
+      firebaseActive = true;
+      updateLiveCounter();
+    });
+  } catch (err) {
+    firebaseActive = false;
+  }
+}
+
+setInterval(updateLiveCounter, 6000);
+window.addEventListener('beforeunload', () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem('pc_live_tabs_v1') || '{}');
+    delete raw[TAB_ID];
+    localStorage.setItem('pc_live_tabs_v1', JSON.stringify(raw));
+  } catch (e) {}
+});
+initFirebaseCounter();
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+let _cachedVoices = [];
+function _refreshVoices() {
+  try { _cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) { _cachedVoices = []; }
+}
+if ('speechSynthesis' in window) {
+  _refreshVoices();
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = _refreshVoices;
+  }
+}
+function _pickBestEnglishVoice() {
+  if (!_cachedVoices.length) _refreshVoices();
+  const enVoices = _cachedVoices.filter(v => /^en([-_]|$)/i.test(v.lang));
+  if (!enVoices.length) return null;
+  const preferred = [
+    /aria.*online|jenny.*online|guy.*online|andrew.*online|emma.*online/i,
+    /natural|neural/i,
+    /google us english/i,
+    /samantha|ava|allison|alex|karen|daniel|serena/i,
+    /en[-_]us/i,
+    /en[-_]gb/i
+  ];
+  for (const re of preferred) {
+    const match = enVoices.find(v => re.test(v.name) || re.test(v.lang));
+    if (match) return match;
+  }
+  return enVoices[0];
+}
+function speakEN(text) {
+  if (!('speechSynthesis' in window)) return showToast('المتصفح لا يدعم النطق الصوتي');
+  const cleaned = String(text || '')
+    .replace(/\bDNR\b/g, 'D. N. R.')
+    .replace(/\bESAS\b/g, 'E. S. A. S.')
+    .replace(/\bPOS\b/g, 'P. O. S.')
+    .replace(/\bPQRST\b/g, 'P, Q, R, S, T')
+    .replace(/\bNRS\b/g, 'N. R. S.')
+    .replace(/\bVAS\b/g, 'V. A. S.')
+    .replace(/\bDVT\b/g, 'D. V. T.')
+    .replace(/\bFLACC\b/g, 'Flack')
+    .replace(/\//g, ' or ');
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(cleaned);
+  u.lang = 'en-US';
+  u.rate = 0.88;
+  const voice = _pickBestEnglishVoice();
+  if (voice) { u.voice = voice; u.lang = voice.lang || 'en-US'; }
+  window.speechSynthesis.speak(u);
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fireConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const colors = ['#22d3ee', '#a855f7', '#fb7185', '#facc15', '#34d399'];
+  const pieces = Array.from({length: 90}, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * 140,
+    r: 4 + Math.random() * 5, c: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4.5, a: Math.random() * 6
+  }));
+  let frame = 0;
+  (function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.a += 0.1;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 1.4); ctx.restore();
+    });
+    if (++frame < 120) requestAnimationFrame(step); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+function startQuiz(partId, title, qList) {
+  let qs = qList.slice();
+  if (state.filter === 'mcq') qs = qs.filter(q => q.type === 'mcq');
+  if (state.filter === 'tf') qs = qs.filter(q => q.type === 'tf');
+  if (!qs.length) return showToast('لا توجد أسئلة مطابقة للفلتر المختار');
+  if (state.shuffle) qs = shuffleArr(qs);
+  state.view = 'quiz';
+  state.activeQuizId = partId;
+  state.activeQuizTitle = title;
+  state.questions = qs;
+  state.qIdx = 0;
+  state.answers = {};
+  state.quizStart = Date.now();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHome() {
+  const weakList = Object.values(state.weakMap || {});
+  const solvedCount = Object.keys(state.solvedSet || {}).length;
+  const avgBest = Object.values(state.bestScores).length
+    ? Math.round(Object.values(state.bestScores).reduce((a,b)=>a+b,0) / Object.values(state.bestScores).length)
+    : 0;
+
+  return `
+  <section class="text-center mb-7 fade-slide">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-bold mb-4">
+      <span class="text-rose-400">❤️</span>
+      <span>${PARTS.length} Parts · ${TOTAL_MCQ} MCQ · ${TOTAL_TF} True/False · ${TOTAL_Q} Questions</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3">
+      <span class="hero-grad">Palliative Care</span> Question Bank
+    </h1>
+    <p class="ar-font text-sm sm:text-base max-w-xl mx-auto mb-5" style="color:var(--text-secondary)">
+      بنك الأسئلة الكامل (4 أجزاء · ${TOTAL_Q} سؤالًا) في سلايدات حديثة ومنظمة مع ترجمة عربية فورية، وضع الامتحان والتدريب، وسلايد نقط الضعف.
+    </p>
+    <!-- Exact Colorful Animated Moving-Names Box -->
+    <div class="creator-box mb-6">
+      <div class="creator-track">
+        <span>🎓</span>
+        <span>Mr. Mahmoud Ali</span>
+        <span class="opacity-65">·</span>
+        <span>Nouman</span>
+        <span class="opacity-65">·</span>
+        <span class="mariam-wrap">Mariam<sup class="mariam-sup">Ezzat+Nasser</sup></span>
+      </div>
+    </div>
+
+    <!-- Quick KPI Row -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto mb-6">
+      <div class="glass-card rounded-2xl p-3"><div class="text-xl font-black text-cyan-400">${TOTAL_MCQ}</div><div class="ar-font text-[11px] opacity-75">اختيار من متعدد</div></div>
+      <div class="glass-card rounded-2xl p-3"><div class="text-xl font-black text-amber-400">${TOTAL_TF}</div><div class="ar-font text-[11px] opacity-75">صح / خطأ</div></div>
+      <div class="glass-card rounded-2xl p-3"><div class="text-xl font-black text-violet-400">${solvedCount}/${TOTAL_Q}</div><div class="ar-font text-[11px] opacity-75">تم حلها</div></div>
+      <div class="glass-card rounded-2xl p-3"><div class="text-xl font-black text-emerald-400">${avgBest}%</div><div class="ar-font text-[11px] opacity-75">متوسط درجاتك</div></div>
+    </div>
+
+    <!-- Mode + Filter Controls -->
+    <div class="max-w-lg mx-auto space-y-3">
+      <div class="glass-card rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
+        <button data-mode="practice" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition ${state.mode==='practice'?'bg-blue-600 text-white shadow-lg':'opacity-75 hover:opacity-100'}">Practice (instant feedback)</button>
+        <button data-mode="exam" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition ${state.mode==='exam'?'bg-blue-600 text-white shadow-lg':'opacity-75 hover:opacity-100'}">Exam (results at end)</button>
+      </div>
+      <div class="glass-card rounded-2xl p-1.5 flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1">
+          <button data-filter="all" class="filter-pill ${state.filter==='all'?'active':''}">All</button>
+          <button data-filter="mcq" class="filter-pill ${state.filter==='mcq'?'active':''}">MCQ</button>
+          <button data-filter="tf" class="filter-pill ${state.filter==='tf'?'active':''}">True / False</button>
+        </div>
+        <label class="flex items-center gap-1.5 px-2 text-xs font-bold cursor-pointer select-none">
+          <input id="shuffleChk" type="checkbox" ${state.shuffle?'checked':''} class="accent-cyan-400 w-4 h-4" />
+          <span>Shuffle</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Dedicated Student Weaknesses Slide Card -->
+    <div class="max-w-lg mx-auto mt-3">
+      <button id="openWeaknessesBtn" class="w-full glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer border ${weakList.length ? 'border-rose-400/50 bg-rose-500/10' : 'border-slate-500/30'} hover:border-rose-400 transition">
+        <div class="flex items-center gap-2.5 text-right ar-font" dir="rtl">
+          <span class="text-xl">${weakList.length ? '🎯' : '✅'}</span>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold ${weakList.length ? 'text-rose-300' : 'text-emerald-400'}">سلايد نقط الضعف (الأسئلة التي أخطأت بها)</div>
+            <div class="text-[11px] opacity-75">${weakList.length ? `لديك ${weakList.length} سؤال للمراجعة الفورية` : 'لا توجد أخطاء مسجلة حتى الآن — ابدأ الحل!'}</div>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-black ${weakList.length ? 'bg-rose-500/25 text-rose-200' : 'bg-emerald-500/20 text-emerald-300'}">${weakList.length}</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 1: 4 Question Bank Parts -->
+  <section class="mb-7">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2"><span>📝</span><span>Question Bank Parts</span><span class="ar-font text-xs text-amber-400 font-bold">(كل جزء لوحده)</span></h2>
+      <span class="text-xs opacity-65 font-bold">${PARTS.length} Slides</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      ${PARTS.map(p => {
+        const mcqs = p.questions.filter(q=>q.type==='mcq').length;
+        const tfs = p.questions.filter(q=>q.type==='tf').length;
+        const best = state.bestScores[p.id];
+        return `
+        <button data-start-part="${p.id}" class="part-card glass-card rounded-2xl p-5 text-left cursor-pointer">
+          <div class="card-top-bar bg-gradient-to-r ${p.accent}"></div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">${p.badge}</span>
+            ${best !== undefined ? `<span class="text-xs font-bold text-emerald-400">Best: ${best}%</span>` : '<span class="text-[11px] opacity-55">Not taken</span>'}
+          </div>
+          <h3 class="text-lg font-black mb-0.5">${p.title}</h3>
+          <div class="ar-font text-xs text-cyan-400 mb-2">${p.titleAr}</div>
+          <div class="text-xs opacity-75 mb-3">${p.questions.length} questions · ${mcqs} MCQ${tfs ? ` · ${tfs} True/False` : ''}</div>
+          <div class="text-xs font-extrabold text-amber-400">Start ${p.badge} →</div>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>
+
+  <!-- Section 2: Complete Mega Bank (All 56 Q Mixed) -->
+  <section>
+    <button id="startAllBtn" class="part-card glass-card rounded-3xl p-6 w-full text-center cursor-pointer border border-cyan-400/40">
+      <div class="card-top-bar bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500"></div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-extrabold mb-2">COMPLETE QUESTION BANK · ${TOTAL_Q} Q</div>
+      <h2 class="text-xl sm:text-2xl font-black mb-1">All 4 Parts Mixed Together</h2>
+      <div class="ar-font text-xs sm:text-sm text-cyan-300/90 mb-3">اختبار شامل يجمع كل الأسئلة الـ ${TOTAL_Q} (${TOTAL_MCQ} اختيار من متعدد + ${TOTAL_TF} صح/خطأ)</div>
+      <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)">ابدأ الاختبار الشامل →</div>
+    </button>
+  </section>`;
+}
+
+function renderQuiz() {
+  const q = state.questions[state.qIdx];
+  const ans = state.answers[state.qIdx];
+  const answeredCount = Object.keys(state.answers).length;
+  const pct = Math.round(((state.qIdx + 1) / state.questions.length) * 100);
+  const bmKey = `${state.activeQuizId}:${q.q.slice(0,40)}`;
+  const isBm = Boolean(state.bookmarks[bmKey]);
+  const showFeedback = (state.mode === 'practice' && ans !== undefined);
+
+  return `
+  <div class="max-w-2xl mx-auto fade-slide">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <button id="backHomeBtn" class="px-3 py-1.5 rounded-xl glass-card text-xs font-bold cursor-pointer hover:border-cyan-400/50">← Back to Hub</button>
+      <div class="text-xs font-bold text-cyan-400">${state.activeQuizTitle} · ${state.qIdx+1}/${state.questions.length}</div>
+      <button id="bmBtn" class="px-2.5 py-1.5 rounded-xl glass-card text-xs cursor-pointer" title="Save Question">${isBm ? '⭐' : '☆'}</button>
+    </div>
+    <div class="progress-track h-2 rounded-full mb-4"><div class="progress-fill h-full rounded-full" style="width:${pct}%"></div></div>
+
+    <div class="glass-card rounded-3xl p-5 sm:p-6 mb-4 border-l-4 ${q.type==='mcq'?'border-l-cyan-400':'border-l-amber-400'}">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${q.type==='mcq'?'bg-cyan-500/20 text-cyan-300':'bg-amber-500/20 text-amber-300'}">${q.type==='mcq'?'Multiple Choice':'True / False'}</span>
+        <button id="qSpeakBtn" class="text-xs px-2.5 py-1 rounded-lg glass-card cursor-pointer" title="Read English question">🔊 Read</button>
+      </div>
+      <h2 class="text-base sm:text-lg font-extrabold leading-relaxed ${state.translate && q.qAr ? 'mb-2' : 'mb-4'}">${q.q}</h2>
+      ${state.translate && q.qAr ? `<div class="ar-font text-sm text-cyan-300 text-right mb-4 pb-3 border-b border-white/10 leading-relaxed" dir="rtl">${q.qAr}</div>` : ''}
+
+      ${q.type === 'mcq' ? `
+        <div class="space-y-2.5">
+          ${q.opts.map((opt, oi) => {
+            let cls = 'opt-btn';
+            if (showFeedback) {
+              if (oi === q.ans) cls = 'opt-btn opt-correct';
+              else if (oi === ans.val && !ans.correct) cls = 'opt-btn opt-wrong';
+            } else if (ans && ans.val === oi) {
+              cls = 'opt-btn opt-selected';
+            }
+            return `<button data-pick-mcq="${oi}" class="${cls} w-full rounded-2xl px-4 py-3 text-left text-sm font-semibold flex items-start gap-2.5 cursor-pointer">
+              <span class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-xs font-black shrink-0">${String.fromCharCode(65+oi)}</span>
+              <div class="flex-1">
+                <div>${opt}</div>
+                ${state.translate && q.optsAr && q.optsAr[oi] ? `<div class="ar-font text-xs opacity-85 text-right mt-1" dir="rtl">${q.optsAr[oi]}</div>` : ''}
+              </div>
+            </button>`;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="grid grid-cols-2 gap-3">
+          ${[true, false].map(val => {
+            let cls = 'opt-btn';
+            if (showFeedback) {
+              if (val === q.ans) cls = 'opt-btn opt-correct';
+              else if (val === ans.val && !ans.correct) cls = 'opt-btn opt-wrong';
+            } else if (ans && ans.val === val) {
+              cls = 'opt-btn opt-selected';
+            }
+            return `<button data-pick-tf="${val}" class="${cls} rounded-2xl py-4 text-sm font-black cursor-pointer">
+              <div>${val ? 'True' : 'False'}</div>
+              ${state.translate ? `<div class="ar-font text-xs opacity-85 mt-0.5">${val ? 'صح' : 'خطأ'}</div>` : ''}
+            </button>`;
+          }).join('')}
+        </div>
+      `}
+
+      ${showFeedback ? `
+        <div class="mt-4 p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct?'bg-emerald-500/15 border border-emerald-400/35':'bg-rose-500/15 border border-rose-400/35'}">
+          <div class="font-bold mb-1">${ans.correct ? '✅ Correct!' : '❌ Review Answer:'}</div>
+          <div class="opacity-95">${q.exp}</div>
+          ${state.translate && q.expAr ? `<div class="ar-font text-cyan-200 text-right mt-2 pt-2 border-t border-white/10" dir="rtl">${q.expAr}</div>` : ''}
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="flex items-center justify-between gap-2 mb-4">
+      <button id="prevQBtn" ${state.qIdx===0?'disabled':''} class="px-4 py-2.5 rounded-xl glass-card text-xs font-bold ${state.qIdx===0?'opacity-35 cursor-not-allowed':'cursor-pointer hover:border-cyan-400'}">← Previous</button>
+      ${state.qIdx === state.questions.length - 1 || (state.mode==='exam' && answeredCount === state.questions.length) ? `
+        <button id="finishQuizBtn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-white cursor-pointer" style="background:linear-gradient(135deg,#10b981,#06b6d4)">Finish & Results ✓</button>
+      ` : `
+        <button id="nextQBtn" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold cursor-pointer hover:bg-blue-500">Next →</button>
+      `}
+    </div>
+
+    <!-- Bottom Question Navigator Dots -->
+    <div class="glass-card rounded-2xl p-3">
+      <div class="flex flex-wrap gap-1.5 justify-center">
+        ${state.questions.map((_, i) => {
+          const a = state.answers[i];
+          let bg = 'bg-slate-700/45 text-slate-300';
+          if (i === state.qIdx) bg = 'bg-cyan-500 text-white ring-2 ring-cyan-300';
+          else if (a && state.mode==='practice') bg = a.correct ? 'bg-emerald-500/75 text-white' : 'bg-rose-500/75 text-white';
+          else if (a) bg = 'bg-blue-500/75 text-white';
+          return `<button data-jump-q="${i}" class="w-7 h-7 rounded-lg text-[11px] font-bold cursor-pointer ${bg}">${i+1}</button>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderResults() {
+  const total = state.questions.length;
+  let correct = 0;
+  const wrongList = [];
+  state.questions.forEach((q, i) => {
+    const a = state.answers[i];
+    if (a && a.correct) correct++; else wrongList.push({ q, a });
+  });
+  const pct = Math.round((correct / total) * 100);
+  const secs = Math.max(1, Math.round((Date.now() - state.quizStart) / 1000));
+  if (state.activeQuizId && !state.activeQuizId.endsWith('_wrong') && state.activeQuizId !== 'weaknesses_retry') {
+    if (state.bestScores[state.activeQuizId] === undefined || pct > state.bestScores[state.activeQuizId]) {
+      state.bestScores[state.activeQuizId] = pct;
+      saveState();
+    }
+  }
+  return `
+  <div class="max-w-2xl mx-auto text-center fade-slide">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 mb-5 border border-cyan-400/35">
+      <div class="text-5xl font-black mb-2 hero-grad">${pct}%</div>
+      <div class="text-lg font-extrabold mb-1">${state.activeQuizTitle}</div>
+      <div class="ar-font text-sm opacity-80 mb-5">${pct >= 85 ? 'ممتاز جدًا يا بطل! أداء رائع 🎉' : pct >= 65 ? 'كويس جدًا — راجع الأسئلة الغلط وهتقفلها!' : 'محتاج مراجعة بسيطة، جرب تعيد الأخطاء فقط 💪'}</div>
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="glass-card rounded-xl p-3"><div class="text-xl font-black text-emerald-400">${correct}</div><div class="text-[11px] opacity-70">Correct</div></div>
+        <div class="glass-card rounded-xl p-3"><div class="text-xl font-black text-rose-400">${total - correct}</div><div class="text-[11px] opacity-70">Wrong</div></div>
+        <div class="glass-card rounded-xl p-3"><div class="text-xl font-black text-cyan-400">${secs}s</div><div class="text-[11px] opacity-70">Time</div></div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2.5">
+        ${wrongList.length ? `<button id="retryWrongBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer">Retry Wrong Only (${wrongList.length})</button>` : ''}
+        <button id="retakeBtn" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold cursor-pointer">Retake Quiz</button>
+        <button id="resHomeBtn" class="px-5 py-2.5 rounded-xl glass-card text-xs font-extrabold cursor-pointer">← Back to Hub</button>
+      </div>
+    </div>
+    ${wrongList.length ? `
+      <div class="text-left space-y-2.5">
+        <div class="ar-font text-sm font-extrabold text-rose-300 text-right mb-2">مراجعة الأخطاء (${wrongList.length})</div>
+        ${wrongList.map(({q}) => `
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-400">
+            <div class="text-sm font-bold mb-1">${q.q}</div>
+            ${state.translate && q.qAr ? `<div class="ar-font text-xs text-cyan-300 text-right mb-1.5" dir="rtl">${q.qAr}</div>` : ''}
+            <div class="text-xs text-emerald-400 font-bold">Answer: ${q.type==='mcq' ? q.opts[q.ans] : (q.ans ? 'True / صح' : 'False / خطأ')}</div>
+            <div class="text-xs opacity-85 mt-1">${q.exp}</div>
+            ${state.translate && q.expAr ? `<div class="ar-font text-xs text-cyan-200/90 text-right mt-1" dir="rtl">${q.expAr}</div>` : ''}
+          </div>`).join('')}
+      </div>
+    ` : ''}
+  </div>`;
+}
+
+function renderWeaknesses() {
+  const entries = Object.entries(state.weakMap || {});
+  return `
+  <div class="max-w-3xl mx-auto fade-slide">
+    <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+      <button id="weakBackBtn" class="px-3 py-1.5 rounded-xl glass-card text-xs font-bold cursor-pointer hover:border-cyan-400/50">← Back to Hub</button>
+      <div class="ar-font text-sm sm:text-base font-extrabold text-rose-300">🎯 سلايد نقط الضعف (${entries.length})</div>
+      <div class="flex items-center gap-2">
+        ${entries.length ? `<button id="weakRetryAllBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-white cursor-pointer" style="background:linear-gradient(135deg,#f43f5e,#f59e0b)">اختبرني فيها كلها</button>` : ''}
+        ${entries.length ? `<button id="weakClearAllBtn" class="px-3 py-1.5 rounded-xl glass-card text-xs font-bold text-rose-300 border-rose-400/35 cursor-pointer">مسح الكل</button>` : ''}
+      </div>
+    </div>
+    ${!entries.length ? `
+      <div class="glass-card rounded-3xl p-8 text-center ar-font">
+        <div class="text-4xl mb-2">🌟</div>
+        <div class="text-base font-extrabold text-emerald-400 mb-1">لا توجد نقط ضعف مسجلة حاليًا</div>
+        <div class="text-xs opacity-75">أي سؤال تخطئ فيه يُحفظ هنا تلقائيًا لمراجعته بسهولة.</div>
+      </div>
+    ` : `
+      <div class="space-y-3">
+        ${entries.map(([k, item], wi) => {
+          const q = item.q;
+          const correctText = q.type === 'mcq' ? (q.opts[q.ans] || '') : (q.ans ? 'True / صح' : 'False / خطأ');
+          const correctAr = (q.type === 'mcq' && q.optsAr && q.optsAr[q.ans]) ? q.optsAr[q.ans] : '';
+          return `
+          <div class="glass-card rounded-2xl p-4 border-l-4 border-l-rose-400">
+            <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">${item.examTitle || 'Part'}</span>
+                <span class="ar-font text-[10px] opacity-70">أخطأت ${item.wrongCount || 1} مرة</span>
+              </div>
+              <button data-weak-idx="${wi}" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold cursor-pointer hover:bg-emerald-500/30">أتقنته ✓</button>
+            </div>
+            <div class="text-sm font-bold mb-1">${q.q}</div>
+            ${state.translate && q.qAr ? `<div class="ar-font text-xs text-cyan-300 text-right mb-2" dir="rtl">${q.qAr}</div>` : ''}
+            <div class="text-xs p-2.5 rounded-xl bg-emerald-500/12 border border-emerald-400/30">
+              <span class="font-bold text-emerald-400">Answer:</span> ${correctText}
+              ${state.translate && correctAr ? `<div class="ar-font text-cyan-200 text-right mt-1" dir="rtl">${correctAr}</div>` : ''}
+            </div>
+            ${q.exp ? `<div class="text-xs opacity-85 mt-2">${q.exp}</div>` : ''}
+            ${state.translate && q.expAr ? `<div class="ar-font text-xs text-cyan-200/90 text-right mt-1" dir="rtl">${q.expAr}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    `}
+  </div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (state.view === 'home') app.innerHTML = renderHome();
+  else if (state.view === 'quiz') app.innerHTML = renderQuiz();
+  else if (state.view === 'results') app.innerHTML = renderResults();
+  else if (state.view === 'weaknesses') app.innerHTML = renderWeaknesses();
+  wireEvents();
+  updateLiveCounter();
+  const trBtn = document.getElementById('btnTranslate');
+  trBtn.className = state.translate
+    ? 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition cursor-pointer border-cyan-400/55 bg-cyan-500/20 text-cyan-300'
+    : 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition cursor-pointer border-slate-500/35 opacity-70';
+}
+
+function wireEvents() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { state.mode = b.dataset.mode; render(); });
+  document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { state.filter = b.dataset.filter; render(); });
+  const sh = document.getElementById('shuffleChk');
+  if (sh) sh.onchange = () => { state.shuffle = sh.checked; };
+
+  document.querySelectorAll('[data-start-part]').forEach(b => b.onclick = () => {
+    const p = PARTS.find(x => x.id === b.dataset.startPart);
+    if (p) startQuiz(p.id, `${p.badge}: ${p.title}`, p.questions);
+  });
+  const allBtn = document.getElementById('startAllBtn');
+  if (allBtn) allBtn.onclick = () => startQuiz('all_parts', `All ${TOTAL_Q} Questions`, ALL_QUESTIONS);
+
+  const openW = document.getElementById('openWeaknessesBtn');
+  if (openW) openW.onclick = () => { state.view = 'weaknesses'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const wBack = document.getElementById('weakBackBtn');
+  if (wBack) wBack.onclick = () => { state.view = 'home'; render(); };
+  const wRetry = document.getElementById('weakRetryAllBtn');
+  if (wRetry) wRetry.onclick = () => {
+    const wqs = Object.values(state.weakMap || {}).map(x => x.q);
+    if (wqs.length) startQuiz('weaknesses_retry', 'Weaknesses Review', wqs);
+  };
+  const wClear = document.getElementById('weakClearAllBtn');
+  if (wClear) wClear.onclick = () => { state.weakMap = {}; saveState(); render(); showToast('تم مسح قائمة نقط الضعف'); };
+  document.querySelectorAll('[data-weak-idx]').forEach(b => b.onclick = () => {
+    const keys = Object.keys(state.weakMap || {});
+    const targetKey = keys[Number(b.dataset.weakIdx)];
+    if (targetKey) delete state.weakMap[targetKey];
+    saveState(); render(); showToast('أحسنت! تمت إزالة السؤال من نقط الضعف');
+  });
+
+  const back = document.getElementById('backHomeBtn');
+  if (back) back.onclick = () => { state.view = 'home'; render(); };
+  const resHome = document.getElementById('resHomeBtn');
+  if (resHome) resHome.onclick = () => { state.view = 'home'; render(); };
+
+  const qSpeak = document.getElementById('qSpeakBtn');
+  if (qSpeak) qSpeak.onclick = () => speakEN(state.questions[state.qIdx].q);
+  const bm = document.getElementById('bmBtn');
+  if (bm) bm.onclick = () => {
+    const k = `${state.activeQuizId}:${state.questions[state.qIdx].q.slice(0,40)}`;
+    if (state.bookmarks[k]) delete state.bookmarks[k]; else state.bookmarks[k] = true;
+    saveState(); render();
+  };
+  document.querySelectorAll('[data-pick-mcq]').forEach(b => b.onclick = () => {
+    const q = state.questions[state.qIdx];
+    const val = Number(b.dataset.pickMcq);
+    if (state.mode === 'practice' && state.answers[state.qIdx] !== undefined) return;
+    state.answers[state.qIdx] = { val, correct: val === q.ans };
+    recordWeakAnswer(q, val === q.ans);
+    render();
+  });
+  document.querySelectorAll('[data-pick-tf]').forEach(b => b.onclick = () => {
+    const q = state.questions[state.qIdx];
+    const val = b.dataset.pickTf === 'true';
+    if (state.mode === 'practice' && state.answers[state.qIdx] !== undefined) return;
+    state.answers[state.qIdx] = { val, correct: val === q.ans };
+    recordWeakAnswer(q, val === q.ans);
+    render();
+  });
+  const pq = document.getElementById('prevQBtn');
+  if (pq) pq.onclick = () => { if (state.qIdx > 0) { state.qIdx--; render(); } };
+  const nq = document.getElementById('nextQBtn');
+  if (nq) nq.onclick = () => { if (state.qIdx < state.questions.length - 1) { state.qIdx++; render(); } };
+  const fin = document.getElementById('finishQuizBtn');
+  if (fin) fin.onclick = () => {
+    state.view = 'results';
+    const pct = Math.round((Object.values(state.answers).filter(a=>a.correct).length / state.questions.length) * 100);
+    render();
+    if (pct >= 85) fireConfetti();
+  };
+  document.querySelectorAll('[data-jump-q]').forEach(b => b.onclick = () => { state.qIdx = Number(b.dataset.jumpQ); render(); });
+  const rw = document.getElementById('retryWrongBtn');
+  if (rw) rw.onclick = () => {
+    const wrong = state.questions.filter((_, i) => !state.answers[i] || !state.answers[i].correct);
+    startQuiz(state.activeQuizId + '_wrong', state.activeQuizTitle + ' (Wrong Only)', wrong);
+  };
+  const rt = document.getElementById('retakeBtn');
+  if (rt) rt.onclick = () => startQuiz(state.activeQuizId, state.activeQuizTitle, state.questions);
+}
+
+// Global Top Bar & Floating Counter Events
+document.getElementById('homeLogoBtn').onclick = () => { state.view = 'home'; render(); };
+document.getElementById('btnTranslate').onclick = () => { state.translate = !state.translate; saveState(); render(); showToast(state.translate ? 'تم تفعيل الترجمة العربية' : 'تم إخفاء الترجمة'); };
+document.getElementById('btnTheme').onclick = () => {
+  state.dark = !state.dark;
+  document.body.classList.toggle('light-mode', !state.dark);
+  document.getElementById('btnTheme').textContent = state.dark ? '☀️' : '🌙';
+  saveState();
+};
+document.getElementById('liveCircleBtn').onclick = () => document.getElementById('livePopover').classList.toggle('hidden');
+document.getElementById('closeLivePop').onclick = () => document.getElementById('livePopover').classList.add('hidden');
+
+// Instant Search Modal
+const sModal = document.getElementById('searchModal');
+const sInput = document.getElementById('searchInput');
+const sRes = document.getElementById('searchResults');
+document.getElementById('btnSearch').onclick = () => { sModal.classList.remove('hidden'); sModal.classList.add('flex'); sInput.focus(); };
+document.getElementById('closeSearchBtn').onclick = () => { sModal.classList.add('hidden'); sModal.classList.remove('flex'); };
+sModal.onclick = (e) => { if (e.target === sModal) { sModal.classList.add('hidden'); sModal.classList.remove('flex'); } };
+sInput.oninput = () => {
+  const q = sInput.value.trim().toLowerCase();
+  if (!q) { sRes.innerHTML = ''; return; }
+  const hits = ALL_QUESTIONS.filter(x =>
+    x.q.toLowerCase().includes(q) || (x.qAr || '').includes(q) || (x.partTitle || '').toLowerCase().includes(q)
+  ).slice(0, 10);
+  sRes.innerHTML = hits.map(x => `
+    <div class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-400/25">
+      <div class="text-[10px] text-amber-400 font-bold mb-0.5">${x.partTitle} · ${x.type.toUpperCase()}</div>
+      <div class="font-semibold">${x.q}</div>
+      ${state.translate && x.qAr ? `<div class="ar-font text-cyan-300 text-right mt-0.5" dir="rtl">${x.qAr}</div>` : ''}
+    </div>`).join('') || '<div class="ar-font opacity-60 text-center py-4">لا توجد نتائج مطابقة</div>';
+};
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (state.view === 'quiz') {
+    if (e.key === 'ArrowRight') { const el = document.getElementById('nextQBtn'); if (el) el.click(); }
+    if (e.key === 'ArrowLeft') { const el = document.getElementById('prevQBtn'); if (el) el.click(); }
+  }
+});
+
+loadState();
+render();
+</script>
+</body>
+</html>
